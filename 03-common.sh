@@ -16,6 +16,7 @@ script_dir="$(cd "$(dirname "$0")" && pwd)"
 
 total_time(){
 time_con=$(($start_time -$end_time))
+echo "the script executed total time: $time_con seconds.."
 }
 
 check_root(){
