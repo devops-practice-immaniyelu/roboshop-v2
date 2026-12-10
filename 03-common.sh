@@ -49,7 +49,6 @@ validate $? "install nodejs"
 
 # java_app(){
 
-
 # }
 
 # python_app(){
