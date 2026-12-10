@@ -47,15 +47,15 @@ validate $? "install nodejs"
 
 }
 
-java_app(){
+# java_app(){
 
 
-}
+# }
 
-python_app(){
+# python_app(){
 
 
-}
+# }
 
 systemctl_setup(){
 cp "$script_dir/$app_name.service" /etc/systemd/system/$app_name.service &>> $logfile
