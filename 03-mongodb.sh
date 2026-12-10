@@ -1,5 +1,7 @@
 #!/bin/bash
 source ./03-common.sh
+check_root
+validate
 
 echo "This script started at : $time"
 cp mongo.repo /etc/yum.repos.d/mongo.repo &>> $logfile
@@ -14,4 +16,5 @@ sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf &>> $logfile
 validate $? "change the mongod.conf"
 systemctl restart mongod &>> $logfile
 validate $? "restart the mongodb"
-echo "This script ended at : $time and $total_time seconds"
+total_time seconds..
+echo "This script ended at : $time"
