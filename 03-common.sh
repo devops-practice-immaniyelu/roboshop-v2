@@ -17,14 +17,14 @@ total_time(){
 time_con=$(($start_time -$end_time))
 }
 
-check_root() {
+check_root(){
    if [ $user_id -ne 0 ]; then
    echo -e "$r Please execute this script in root user $n"
    exit 1
    fi
 }
 
-validate() {
+validate(){
  if [ $1 -ne 0 ]; then
   echo -e "Installing $2 is $r Failure..$n" | tee -a $logfile
   exit 1
