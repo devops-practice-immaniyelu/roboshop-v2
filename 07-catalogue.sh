@@ -16,7 +16,12 @@ systemctl_setup
 cp "$script_dir/mongo1.repo" /etc/yum.repos.d/mongo.repo &>> $logfile 
 dnf install mongodb-mongosh -y &>> $logfile 
 validate $? "install mongodb client"
-mongosh --host mongodb.immaniyelu.shop </app/db/master-data.js &>> $logfile 
+data=$(mongosh --host localhost --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()')
+if [ "$data" -eq 0 ] || [ -z "$data" ]
+mongosh --host mongodb.immaniyelu.shop </app/db/master-data.js &>> $logfile
+else 
+ echo "data already loaded in mongodb database..I am skipping"
+fi 
 validate $? "upload the data"
 total_time 
 echo "This script ended at : $time"
