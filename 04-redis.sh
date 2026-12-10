@@ -1,8 +1,6 @@
 #!/bin/bash
 source ./03-common.sh
 check_root
-validate
-
 echo "This script started at : $time"
 dnf module disable redis -y &>> $logfile
 validate $? "disable redis"

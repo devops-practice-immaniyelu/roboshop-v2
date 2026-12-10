@@ -1,7 +1,6 @@
 #!/bin/bash
 source ./03-common.sh
 check_root
-validate
 
 echo "This script started at : $time"
 cp mongo.repo /etc/yum.repos.d/mongo.repo &>> $logfile
