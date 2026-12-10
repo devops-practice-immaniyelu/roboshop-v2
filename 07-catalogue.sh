@@ -8,6 +8,8 @@ echo "This script started at : $time"
 nodejs_app
 
 application_setup
+npm install &>> $logfile 
+validate $? "npm install"
 
 systemctl_setup
 

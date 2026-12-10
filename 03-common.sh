@@ -47,15 +47,6 @@ validate $? "install nodejs"
 
 }
 
-# java_app(){
-
-# }
-
-# python_app(){
-
-
-# }
-
 systemctl_setup(){
 cp "$script_dir/$app_name.service" /etc/systemd/system/$app_name.service &>> $logfile
 validate $? "copy $app_name service file"
@@ -85,6 +76,4 @@ curl -L -o /tmp/$app_name.zip https://raw.githubusercontent.com/daws-92s/robosho
 cd /app ; unzip /tmp/$app_name.zip &>> $logfile
 validate $? "unzip $app_name zip file"
 cd /app &>> $logfile 
-npm install &>> $logfile 
-validate $? "npm install"
 }
