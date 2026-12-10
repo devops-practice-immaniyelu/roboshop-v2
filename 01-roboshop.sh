@@ -21,6 +21,21 @@ echo "usage:: $0 [create/delete] [instance1,instance2]"
 exit 1
 fi
 
+for instance in $@
+do
+instance_id=$(aws ec2 describe-instances \
+  --query "Reservations[].Instances[].InstanceId" \
+  --output text --filters "Name=tag:Name,Values=roboshop-$instance") 
+if [ $action == "create"]; then
+
+if [ $action == "none" ]; then
+echo "lancing instance "roboshop-$instance"
+
+else 
+  echo "roboshop_$instance is already running : $instance_id "
+fi
+fi
+
 # for instance in $@
 # do
 # instance_id=$( aws ec2 run-instances --image-id $ami_id --instance-type t3.micro --security-groups default --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" --query 'Instances[0].InstanceId' --output text)

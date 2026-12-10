@@ -1,5 +1,5 @@
 #!/bin/bash
-source ./03-common.sh
+source $script_dir/03-common.sh
 check_root
 validate
 

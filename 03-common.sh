@@ -12,6 +12,7 @@ n="\e[0m"
 time=$(date +"%Y-%m-%d %H:%M:%S")
 start_time=$(date +%s)
 end_time=$(date +%s)
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 
 total_time(){
 time_con=$(($start_time -$end_time))
