@@ -27,7 +27,7 @@ check_root(){
 
 validate(){
   
-  if [ $1 -ne 0 ]; then
+  if [ "$1" -ne 0 ]; then
   echo -e "Installing $2 is $r Failure..$n" | tee -a $logfile
   exit 1
  else
