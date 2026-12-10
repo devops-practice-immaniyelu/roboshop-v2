@@ -17,7 +17,7 @@ cp "$script_dir/mongo1.repo" /etc/yum.repos.d/mongo.repo &>> $logfile
 dnf install mongodb-mongosh -y &>> $logfile 
 validate $? "install mongodb client"
 data=$(mongosh --host localhost --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()')
-if [ "$data" -eq 0 ] || [ -z "$data" ]
+if [ "$data" -eq 0 ] || [ -z "$data" ];then
 mongosh --host mongodb.immaniyelu.shop </app/db/master-data.js &>> $logfile
 else 
  echo "data already loaded in mongodb database..I am skipping"
