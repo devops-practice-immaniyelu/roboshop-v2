@@ -35,3 +35,57 @@ validate(){
   echo -e "Installing $2 is $g Success..$n" | tee -a $logfile
  fi
 }
+
+nodejs_app(){
+
+dnf module disable nodejs -y &>> $logfile 
+validate $? "disable nodejs module"
+dnf module enable nodejs:24 -y &>> $logfile 
+validate $? "enable nodejs 24"
+dnf install nodejs -y &>> $logfile 
+validate $? "install nodejs"
+
+}
+
+java_app(){
+
+
+}
+
+python_app(){
+
+
+}
+
+systemctl_setup(){
+cp "$script_dir/$app_name.service" /etc/systemd/system/$app_name.service &>> $logfile
+validate $? "copy $app_name service file"
+systemctl daemon-reload &>> $logfile
+validate $? "reload $app_name"
+systemctl enable $app_name &>> $logfile 
+validate $? "enable $app_name"
+systemctl start $app_name &>> $logfile 
+validate $? "start $app_name"
+}
+
+application_setup(){
+
+   if id roboshop &>/dev/null  ; then
+echo "user already exist"
+else
+useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logfile
+fi
+validate $? "add roboshop user"
+if [ -d "/app" ]; then 
+rm -rf /app
+fi
+mkdir -p /app
+
+validate $? "validate  /app folder"
+curl -L -o /tmp/$app_name.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/$app_name-v4.zip &>> $logfile
+cd /app ; unzip /tmp/$app_name.zip &>> $logfile
+validate $? "unzip $app_name zip file"
+cd /app &>> $logfile 
+npm install &>> $logfile 
+validate $? "npm install"
+}
