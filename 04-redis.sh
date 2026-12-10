@@ -17,5 +17,5 @@ validate $? "enable redis"
 systemctl start redis &>> $logfile
 validate $? "start redis"
 
-total_time seconds..
+total_time 
 echo "This script ended at : $time"
