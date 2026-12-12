@@ -16,7 +16,7 @@ dnf install mysql -y  &>> $logfile
 validate $? "install mysql client"
 
 cities=$(mysql -u root -pRoboShop@1 -e "SHOW DATABASES LIKE 'cities';" | grep cities)
-if [ $cities -eq 0 ]; then
+if [ "$cities" -eq 0 ]; then
 echo "already table exists"
 else
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/master-data.sql  &>> $logfile
