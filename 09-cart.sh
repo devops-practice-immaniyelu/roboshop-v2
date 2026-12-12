@@ -1,6 +1,5 @@
 #!/bin/bash
 
-echo "This script started at : $time"
 
 app_name=cart
 source ./03-common.sh
