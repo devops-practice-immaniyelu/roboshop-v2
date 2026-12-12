@@ -15,11 +15,11 @@ validate $? "mvn compile "
 dnf install mysql -y  &>> $logfile
 validate $? "install mysql client"
 
-cities=$(mysql -u root -pRoboShop@1 -e "SHOW DATABASES LIKE 'cities';" | grep cities)
-if [ "$cities" -eq 0 ]; then
-echo "already table exists"
-else
+cities=$(mysql -u root -pRoboShop@1 -e "SELECT COUNT(*) FROM cities.cities;")
+if [ "$cities" -eq 0 ] || [ -z "$cities" ] ; then
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/master-data.sql  &>> $logfile
+else
+echo "table already exists..skipping "$y".."
 fi
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/app-user.sql  &>> $logfile
 validate $? "data loading"

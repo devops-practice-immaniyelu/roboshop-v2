@@ -93,3 +93,17 @@ cd /app ; unzip /tmp/$app_name.zip &>> $logfile
 validate $? "unzip $app_name zip file"
 cd /app &>> $logfile 
 }
+
+
+python_app(){
+
+dnf install python3.14 python3.14-pip -y &>> $logfile 
+validate $? "install python pkgs"
+python3.14 --version &>> $logfile 
+curl -L -o /tmp/payment.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/$app_name-v4.zip &>> $logfile 
+cd /app &>> $logfile 
+unzip /tmp/$app_name.zip &>> $logfile 
+validate $? "unzip payment.zip" &>> $logfile 
+cd /app &>> $logfile  
+
+}
