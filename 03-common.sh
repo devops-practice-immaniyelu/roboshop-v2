@@ -47,6 +47,22 @@ validate $? "install nodejs"
 
 }
 
+java_app(){
+dnf module enable maven:3.9 -y  &>> $logfile
+
+validate $? "enable maven"
+dnf install maven java-25-openjdk-devel -y  &>> $logfile 
+alternatives --set java /usr/lib/jvm/java-25-openjdk/bin/java  &>> $logfile
+
+validate $? "setup correct java version"
+
+echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh
+source /etc/profile.d/java.sh  &>> $logfile
+echo $JAVA_HOME  &>> $logfile
+validate $? "java enviornment setup"
+
+}
+
 systemctl_setup(){
 cp "$script_dir/$app_name.service" /etc/systemd/system/$app_name.service &>> $logfile
 validate $? "copy $app_name service file"
