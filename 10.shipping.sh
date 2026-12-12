@@ -19,7 +19,7 @@ cities=$(mysql -u root -pRoboShop@1 -e "SELECT COUNT(*) FROM cities.cities;")
 if [ "$cities" -eq 0 ] || [ -z "$cities" ] ; then
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/master-data.sql  &>> $logfile
 else
-echo "table already exists..skipping "$y".."
+echo -e "table already exists..skipping $y.."
 fi
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/app-user.sql  &>> $logfile
 validate $? "data loading"
